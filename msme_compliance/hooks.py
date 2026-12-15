@@ -8,7 +8,7 @@ app_license = "mit"
 # Apps
 # ------------------
 
-# required_apps = []
+required_apps = ["erpnext"]
 
 # Each item in the list will be shown as an app in the apps page
 # add_to_apps_screen = [
@@ -242,3 +242,34 @@ app_license = "mit"
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
 
+
+# Fixtures
+# --------
+fixtures = [
+	{
+		"dt": "Custom Field",
+		"filters": [
+			[
+				"name",
+				"in",
+				[
+					"Supplier-custom_msme_tab",
+					"Supplier-custom_msme_registered",
+					"Supplier-custom_msme_type",
+					"Supplier-custom_msme_registration_no",
+					"Supplier-custom_msme_column_break",
+					"Supplier-custom_udyam_registration_date",
+					"Supplier-custom_udyam_certificate",
+					"Supplier-custom_contract_done",
+					"Supplier-custom_msme_contract",
+				],
+			]
+		],
+	}
+]
+
+doc_events = {
+	"Supplier": {
+		"validate": "msme_compliance.msme_compliance.supplier.validate_msme_details",
+	}
+}
