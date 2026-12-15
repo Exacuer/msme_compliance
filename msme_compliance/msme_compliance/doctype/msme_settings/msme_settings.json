@@ -10,7 +10,9 @@
   "msme_contract_day_section",
   "yes",
   "column_break_i5thp",
-  "no"
+  "no",
+  "interest_section",
+  "rbi_bank_rate"
  ],
  "fields": [
   {
@@ -21,7 +23,10 @@
   {
    "fieldname": "yes",
    "fieldtype": "Int",
-   "label": "With Contract Payable Days"
+   "label": "With Contract Payable Days",
+   "default": "45",
+   "reqd": 1,
+   "description": "Maximum 45 days (MSMED Act, Section 15)"
   },
   {
    "fieldname": "column_break_i5thp",
@@ -30,13 +35,27 @@
   {
    "fieldname": "no",
    "fieldtype": "Int",
-   "label": "Without Contract Payable Days"
+   "label": "Without Contract Payable Days",
+   "default": "15",
+   "reqd": 1,
+   "description": "Maximum 15 days (MSMED Act, Section 15)"
+  },
+  {
+   "fieldname": "interest_section",
+   "fieldtype": "Section Break",
+   "label": "Interest on Delayed Payment (Section 16)"
+  },
+  {
+   "fieldname": "rbi_bank_rate",
+   "fieldtype": "Percent",
+   "label": "RBI Bank Rate",
+   "description": "Interest = 3 times this rate, compounded monthly (MSMED Act, Section 16). Update when RBI changes the bank rate."
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2025-01-01 1:55:30.863058",
+ "modified": "2026-12-15 09:47:21.847657",
  "modified_by": "Administrator",
  "module": "MSME Compliance",
  "name": "MSME Settings",

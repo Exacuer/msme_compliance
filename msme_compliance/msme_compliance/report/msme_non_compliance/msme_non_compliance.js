@@ -17,7 +17,6 @@ frappe.query_reports["MSME Non-Compliance"] = {
 			"label": __("Fiscal Year"),
 			"fieldtype": "Link",
 			"options": "Fiscal Year",
-			"reqd": 1,
 			"on_change": function(query_report) {
 				// Get the fiscal year value
 				var fiscal_year = query_report.get_values().fiscal_year;
@@ -41,14 +40,14 @@ frappe.query_reports["MSME Non-Compliance"] = {
 			"label": __("From Date"),
 			"fieldtype": "Date",
 			"default": frappe.defaults.get_user_default("year_start_date"),
-			
+			"reqd": 1
 		},
 		{
 			"fieldname": "to_date",
 			"label": __("To Date"),
 			"fieldtype": "Date",
 			"default": frappe.defaults.get_user_default("year_end_date"),
-			
+			"reqd": 1
 		},
 		{
 			"fieldname": "supplier",
@@ -73,7 +72,7 @@ frappe.query_reports["MSME Non-Compliance"] = {
 			"fieldname": "custom_msme_type",
 			"label": __("MSME Type"),
 			"fieldtype": "Select",
-			"options": '\nMicro\nSmall\nMedium',
+			"options": '\nMicro\nSmall',
 			
 		},
 		{
@@ -83,5 +82,11 @@ frappe.query_reports["MSME Non-Compliance"] = {
 			"options": '\nYes\nNo',
 			
 		}
-	]
+	],
+	"formatter": function (value, row, column, data, default_formatter) {
+		if (data && ["pan", "udyam_no"].includes(column.fieldname) && !data[column.fieldname]) {
+			return `<span style="color: var(--red-600); font-weight: 600">${__("Missing")}</span>`;
+		}
+		return default_formatter(value, row, column, data);
+	}
 };

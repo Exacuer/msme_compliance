@@ -273,3 +273,6 @@ doc_events = {
 		"validate": "msme_compliance.msme_compliance.supplier.validate_msme_details",
 	}
 }
+
+after_migrate = ["msme_compliance.msme_compliance.layout.ensure_supplier_layout"]
+after_install = "msme_compliance.msme_compliance.layout.ensure_supplier_layout"
